@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz App</title>
+</head>
+<body>
+    <h1>Quiz App</h1>
+    <p>Menu</p>
+
+    <p>
+        <a href="{{ url('/quizzes') }}">Quiz list</a>
+    </p>
+</body>
+</html>
