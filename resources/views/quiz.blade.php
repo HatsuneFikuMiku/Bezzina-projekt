@@ -20,8 +20,6 @@
                         @foreach ($question['answers'] as $answerIndex => $answer)
                             <li>
                                 {{ $answer }}
-                                {{-- Na razie tylko wyświetlamy odpowiedzi.
-                                     Jak będziesz chciał, możemy dodać formularz, sprawdzanie odpowiedzi itd. --}}
                             </li>
                         @endforeach
                     </ul>
