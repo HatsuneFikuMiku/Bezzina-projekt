@@ -2,36 +2,54 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <title>{{ $quiz['title'] }}</title>
+    <title>{{ $quiz['quiz_name'] }}</title>
 </head>
 <body>
-    <h1>{{ $quiz['title'] }}</h1>
-    <p>{{ $quiz['description'] }}</p>
+    <h1>{{ $quiz['quiz_name'] }}</h1>
+    <p>{{ $quiz['desc'] }}</p>
+
+    @if($errors->any())
+        <ul style="color:red">
+            @foreach($errors->all() as $oneError)
+                <li>{{$oneError}}</li>
+            @endforeach
+        </ul>
+    @endif
 
     <h2>Pytania</h2>
+    <form method="POST" action="{{ route('quiz.submit', $quiz->id) }}">
+        @csrf
 
-    @if (!empty($quiz['questions']))
         <ol>
-            @foreach ($quiz['questions'] as $index => $question)
+            @foreach ($quiz->questions as $index => $question)
                 <li>
-                    <p><strong>{{ $question['question'] }}</strong></p>
+                    <p><strong>{{ $question->question }}</strong></p>
 
                     <ul>
-                        @foreach ($question['answers'] as $answerIndex => $answer)
-                            <li>
-                                {{ $answer }}
-                            </li>
+                        @foreach ($question->answers as $answerIndex => $answer)
+                            <li>{{ $answerIndex }}: {{ $answer }}</li>
                         @endforeach
                     </ul>
+
+                    <label>
+                        Twoja odpowiedź (0-3):
+                        <input type="number"
+                            name="answers[{{ $index }}]"
+                            min="0"
+                            max="3"
+                            required
+                            value="{{ old("answers.$index") }}">
+                    </label>
                 </li>
             @endforeach
         </ol>
-    @else
-        <p>Brak pytań w tym quizie.</p>
-    @endif
+
+        <button type="submit">Zatwierdź odpowiedzi</button>
+    </form>
+
 
     <p>
-        <a href="{{ route('quizzes.index') }}">← Wróć do listy quizów</a><br>
+        <a href="{{ route('quizzes.index') }}">Wróć do listy quizów</a><br>
         <a href="{{ url('/') }}">Wróć na stronę główną</a>
     </p>
 </body>

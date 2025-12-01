@@ -1,4 +1,4 @@
-<?php
+<?php   
 
 namespace App\Models;
 
@@ -7,8 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 class Quiz extends Model
 {
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'quiz_name',
+        'desc',
     ];
+
+    public function questions()
+    {
+        return $this->hasMany(Question::class);
+    }
+
 }

@@ -7,10 +7,15 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Lista quizów
+//lista quizów
 Route::get('/quizzes', [QuizController::class, 'index'])
     ->name('quizzes.index');
 
-// Szczegóły pytania
+
+//detale quizu
 Route::get('/quizzes/{id}', [QuizController::class, 'show'])
     ->name('quizzes.show');
+
+//wynik
+Route::post('/quiz/{id}/submit', [QuizController::class, 'submit'])
+->name('quiz.submit');

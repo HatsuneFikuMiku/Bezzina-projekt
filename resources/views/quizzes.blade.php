@@ -11,8 +11,8 @@
         <ul>
             @foreach ($quizzes as $quiz)
                 <li>
-                    <strong>{{ $quiz['title'] }}</strong><br>
-                    <small>{{ $quiz['description'] }}</small><br>
+                    <strong>{{ $quiz['quiz_name'] }}</strong><br>
+                    <small>{{ $quiz['desc'] }}</small><br>
                     <a href="{{ route('quizzes.show', $quiz['id']) }}">
                         Przejdź do quizu
                     </a>
