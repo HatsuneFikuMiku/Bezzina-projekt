@@ -10,6 +10,8 @@
 
     <p>
         <a href="{{ url('/quizzes') }}">Quiz list</a>
+        <br>
+        <a href="{{ url('/admin') }}">Admin Panel</a>
     </p>
 </body>
 </html>
